@@ -1,0 +1,6 @@
+{
+  "name": "ClearTerms",
+  "description": "A privacy-first, 100% client-side Terms & Conditions and Privacy Policy red-flag scanner that highlights risky clauses and explains them in plain English.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
