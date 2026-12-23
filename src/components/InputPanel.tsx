@@ -127,6 +127,7 @@ export const InputPanel: React.FC<InputPanelProps> = ({
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && isReady) {
       e.preventDefault();
+      e.stopPropagation();
       onAnalyze();
     }
   };
@@ -163,7 +164,11 @@ export const InputPanel: React.FC<InputPanelProps> = ({
             e.preventDefault();
             if (!isDragging) setIsDragging(true);
           }}
-          onDragLeave={() => setIsDragging(false)}
+          onDragLeave={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+              setIsDragging(false);
+            }
+          }}
           onDrop={handleDrop}
         >
           {/* Editor Header Toolbar */}

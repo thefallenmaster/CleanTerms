@@ -68,6 +68,12 @@ export const HighlightedDocument: React.FC<HighlightedDocumentProps> = ({
   const activeTooltipSentence = pinnedSentence ?? hoveredSentence;
 
   useEffect(() => {
+    setPinnedSentence(null);
+    setHoveredSentence(null);
+    setPulsingId(null);
+  }, [report.id]);
+
+  useEffect(() => {
     if (!highlightedSentenceId) return;
     const node = sentenceRefs.current.get(highlightedSentenceId);
     if (!node) return;

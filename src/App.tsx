@@ -49,12 +49,30 @@ function loadInitialTheme(): Theme {
   return 'light';
 }
 
+function isValidHistoryEntry(value: unknown): value is HistoryEntry {
+  if (!value || typeof value !== 'object') return false;
+  const e = value as Record<string, unknown>;
+  return (
+    typeof e.id === 'string' &&
+    typeof e.title === 'string' &&
+    typeof e.analyzedAt === 'string' &&
+    typeof e.riskScore === 'number' &&
+    typeof e.grade === 'string' &&
+    typeof e.verdictLabel === 'string' &&
+    typeof e.wordCount === 'number' &&
+    typeof e.redFlagCount === 'number' &&
+    typeof e.cautionCount === 'number' &&
+    typeof e.greenFlagCount === 'number' &&
+    typeof e.rawText === 'string'
+  );
+}
+
 function loadHistory(): HistoryEntry[] {
   try {
     const raw = window.localStorage.getItem(HISTORY_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
+    return Array.isArray(parsed) ? parsed.filter(isValidHistoryEntry) : [];
   } catch {
     return [];
   }
@@ -234,6 +252,10 @@ export default function App() {
   };
 
   const handleLoadHistoryEntry = (entry: HistoryEntry) => {
+    if (typeof entry.rawText !== 'string' || !entry.rawText.trim()) {
+      notify('This saved scan could not be reopened because its text is missing.', 'error');
+      return;
+    }
     setInputTitle(entry.title);
     setInputText(entry.rawText);
     const nextReport = analyzeDocument(entry.rawText, entry.title);
