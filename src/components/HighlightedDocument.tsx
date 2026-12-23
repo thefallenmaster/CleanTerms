@@ -98,7 +98,7 @@ export const HighlightedDocument: React.FC<HighlightedDocumentProps> = ({
   }, [highlightedSentenceId, highlightToken, report.paragraphs]);
 
   return (
-    <div className="flex h-full flex-col rounded-xl border border-slate-200/90 bg-white dark:border-slate-800 dark:bg-[#0D1322]">
+    <div className="flex h-full flex-col rounded-xl border border-slate-200/90 bg-white dark:border-[#2E2E35] dark:bg-[#202024]">
       {/* Viewer Header & Legend */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-3.5 dark:border-slate-800/80">
         <div className="flex items-center gap-2 min-w-0">

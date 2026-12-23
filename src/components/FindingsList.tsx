@@ -189,7 +189,7 @@ export const FindingsList: React.FC<FindingsListProps> = ({
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Filter clauses by keyword (e.g., refund, AI, arbitration)..."
             aria-label="Filter findings"
-            className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-9 pr-8 text-xs text-slate-800 placeholder:text-slate-400 focus:border-slate-400 focus:outline-none dark:border-slate-800 dark:bg-[#0D1322] dark:text-slate-200 dark:placeholder:text-slate-500 dark:focus:border-slate-600"
+            className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-9 pr-8 text-xs text-slate-800 placeholder:text-slate-400 focus:border-slate-400 focus:outline-none dark:border-[#2E2E35] dark:bg-[#202024] dark:text-slate-200 dark:placeholder:text-slate-500 dark:focus:border-slate-600"
           />
           {query && (
             <button
@@ -206,7 +206,7 @@ export const FindingsList: React.FC<FindingsListProps> = ({
 
       {/* Findings List */}
       {filtered.length === 0 ? (
-        <div className="rounded-xl border border-slate-200 bg-white p-6 text-center dark:border-slate-800 dark:bg-[#0D1322]">
+        <div className="rounded-xl border border-slate-200 bg-white p-6 text-center dark:border-[#2E2E35] dark:bg-[#202024]">
           <p className="text-sm font-medium text-slate-800 dark:text-slate-200">
             No matching clauses found
           </p>
@@ -252,7 +252,7 @@ export const FindingsList: React.FC<FindingsListProps> = ({
                 className={`cursor-pointer rounded-xl border p-4 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 ${
                   isSelected
                     ? meta.ring
-                    : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-[#0D1322] dark:hover:border-slate-700'
+                    : 'border-slate-200 bg-white hover:border-slate-300 dark:border-[#2E2E35] dark:bg-[#202024] dark:hover:border-slate-700'
                 }`}
               >
                 <div className="flex items-start justify-between gap-3">

@@ -32,7 +32,7 @@ export const HowItWorksModal: React.FC<HowItWorksModalProps> = ({ isOpen, onClos
         aria-hidden="true"
       />
 
-      <div className="animate-modal-pop relative z-10 flex max-h-[86vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl dark:border-slate-800 dark:bg-[#0F1521]">
+      <div className="animate-modal-pop relative z-10 flex max-h-[86vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl dark:border-[#2E2E35] dark:bg-[#1C1C1F]">
         <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4 dark:border-slate-800">
           <h2 id="how-it-works-title" className="font-display text-lg font-bold text-slate-900 dark:text-slate-50">
             How ClearTerms works

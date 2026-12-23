@@ -4,9 +4,9 @@ import {
   Clock,
   HelpCircle,
   Moon,
-  ShieldCheck,
   Sun,
 } from 'lucide-react';
+import { BrandMark } from './components/BrandMark';
 import { FindingsList } from './components/FindingsList';
 import { HighlightedDocument } from './components/HighlightedDocument';
 import { HistoryDrawer } from './components/HistoryDrawer';
@@ -46,7 +46,7 @@ function loadInitialTheme(): Theme {
   } catch {
     // Ignore storage errors
   }
-  return 'light';
+  return 'dark';
 }
 
 function isValidHistoryEntry(value: unknown): value is HistoryEntry {
@@ -286,28 +286,44 @@ export default function App() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F7F9FC] text-slate-900 transition-colors duration-150 dark:bg-[#090E1A] dark:text-slate-100">
+    <div className="flex min-h-screen flex-col bg-[#F4F5F7] text-slate-900 transition-colors duration-150 dark:bg-[#141416] dark:text-slate-100">
       {/* Crisp Single-Row Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-slate-200/90 bg-white dark:border-slate-800 dark:bg-[#0D1322]">
-        <div className="mx-auto flex h-14 max-w-[1380px] items-center justify-between gap-4 px-4 sm:px-6">
+      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white dark:border-[#2A2A2F] dark:bg-[#1C1C1F]">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-6 px-4 sm:px-6">
           {/* Brand */}
           <button
             type="button"
             onClick={handleNewScan}
-            className="inline-flex items-center gap-2 font-display text-[17px] font-bold tracking-tight text-slate-900 transition-opacity hover:opacity-80 whitespace-nowrap shrink-0 dark:text-white"
+            className="inline-flex items-center gap-2.5 font-display text-[17px] font-bold tracking-tight text-slate-900 transition-opacity hover:opacity-80 whitespace-nowrap shrink-0 dark:text-white"
           >
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-blue-700 text-white dark:bg-blue-600">
-              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-            </span>
+            <BrandMark size="sm" />
             <span>ClearTerms</span>
           </button>
 
           {/* Zone 2: Clean Single-Line Nav Actions */}
-          <nav className="flex items-center gap-1 sm:gap-5" aria-label="Primary navigation">
+          <nav className="flex items-center gap-1 sm:gap-6" aria-label="Primary navigation">
+            <a
+              href="#scanner"
+              onClick={() => {
+                if (report) handleNewScan();
+              }}
+              className="hidden rounded-lg px-2 py-1 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 whitespace-nowrap shrink-0 dark:text-slate-300 dark:hover:text-white md:inline"
+            >
+              Scanner
+            </a>
+            <a
+              href="#sample-policies"
+              onClick={() => {
+                if (report) handleNewScan();
+              }}
+              className="hidden rounded-lg px-2 py-1 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 whitespace-nowrap shrink-0 dark:text-slate-300 dark:hover:text-white md:inline"
+            >
+              Policies
+            </a>
             <button
               type="button"
               onClick={() => setIsHowItWorksOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 whitespace-nowrap shrink-0 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-white sm:text-sm"
+              className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:text-slate-900 whitespace-nowrap shrink-0 dark:text-slate-300 dark:hover:text-white sm:text-sm"
             >
               <HelpCircle className="h-4 w-4 sm:hidden" aria-hidden="true" />
               <span className="hidden sm:inline">How It Works</span>
@@ -316,7 +332,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setIsHistoryOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 whitespace-nowrap shrink-0 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-white sm:text-sm"
+              className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:text-slate-900 whitespace-nowrap shrink-0 dark:text-slate-300 dark:hover:text-white sm:text-sm"
             >
               <Clock className="h-4 w-4 sm:hidden" aria-hidden="true" />
               <span className="hidden sm:inline">History</span>
@@ -335,7 +351,7 @@ export default function App() {
               onClick={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))}
               aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
               title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] dark:border-[#32323A] dark:bg-[#242429] dark:text-slate-300 dark:hover:bg-[#2E2E35] dark:hover:text-white"
             >
               {theme === 'light' ? (
                 <Moon className="h-4 w-4" aria-hidden="true" />
@@ -348,7 +364,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={handleNewScan}
-                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-md bg-blue-700 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 whitespace-nowrap shrink-0 dark:bg-blue-600 dark:hover:bg-blue-500"
+                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full bg-[#3B82F6] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#2563EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] whitespace-nowrap shrink-0"
               >
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 <span className="hidden sm:inline">New Scan</span>
@@ -368,12 +384,13 @@ export default function App() {
             onTextChange={setInputText}
             onTitleChange={setInputTitle}
             onAnalyze={handleAnalyze}
+            onOpenHowItWorks={() => setIsHowItWorksOpen(true)}
             onNotify={notify}
           />
         ) : (
           <div className="mx-auto max-w-[1440px] px-4 pb-6 pt-4 sm:px-6 lg:pt-5 animate-panel-enter">
             {/* Mobile Tab Switcher */}
-            <div className="mb-4 flex items-center gap-1 rounded-lg border border-slate-200 bg-white p-1 lg:hidden dark:border-slate-800 dark:bg-[#0D1322]">
+            <div className="mb-4 flex items-center gap-1 rounded-lg border border-slate-200 bg-white p-1 lg:hidden dark:border-[#2E2E35] dark:bg-[#202024]">
               {(
                 [
                   { id: 'summary', label: 'Summary' },
@@ -454,12 +471,40 @@ export default function App() {
         )}
       </main>
 
-      {/* Quiet Footer */}
+      {/* Clean Charcoal Footer (mirrors reference screenshot) */}
       {!report && (
-        <footer className="border-t border-slate-200/80 bg-white py-4 dark:border-slate-800 dark:bg-[#0D1322]">
-          <div className="mx-auto flex max-w-[1380px] flex-col items-center justify-between gap-2 px-4 text-xs text-slate-500 dark:text-slate-400 sm:flex-row sm:px-6">
-            <span>ClearTerms · Open-source local clause scanner</span>
-            <span>Informational only — not legal advice.</span>
+        <footer className="border-t border-slate-200 bg-white py-10 dark:border-[#2A2A2F] dark:bg-[#1C1C1F]">
+          <div className="mx-auto grid max-w-5xl grid-cols-1 gap-8 px-4 sm:grid-cols-[1.5fr_1fr] sm:px-6">
+            <div>
+              <h3 className="font-display text-sm font-bold text-slate-900 dark:text-white">
+                About ClearTerms
+              </h3>
+              <p className="mt-2 max-w-md text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                ClearTerms is an open-source, 100% client-side policy scanner built to help everyday people spot hidden privacy, billing, and legal-rights risks before agreeing. Nothing you paste is ever uploaded. Informational only — not legal advice.
+              </p>
+            </div>
+            <div className="flex flex-col gap-2 text-xs text-slate-600 dark:text-slate-400 sm:items-start">
+              <a href="#scanner" className="hover:text-slate-900 dark:hover:text-white">
+                Policy Scanner
+              </a>
+              <a href="#sample-policies" className="hover:text-slate-900 dark:hover:text-white">
+                Sample Policies
+              </a>
+              <button
+                type="button"
+                onClick={() => setIsHowItWorksOpen(true)}
+                className="text-left hover:text-slate-900 dark:hover:text-white"
+              >
+                How It Works &amp; Rules
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsHistoryOpen(true)}
+                className="text-left hover:text-slate-900 dark:hover:text-white"
+              >
+                Local Scan History
+              </button>
+            </div>
           </div>
         </footer>
       )}

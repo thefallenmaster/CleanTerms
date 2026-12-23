@@ -62,7 +62,7 @@ export const HistoryDrawer: React.FC<HistoryDrawerProps> = ({
         aria-hidden="true"
       />
 
-      <aside className="animate-drawer-in relative z-10 flex h-full w-full max-w-md flex-col border-l border-slate-200 bg-white shadow-xl dark:border-slate-800 dark:bg-[#0F1521]">
+      <aside className="animate-drawer-in relative z-10 flex h-full w-full max-w-md flex-col border-l border-slate-200 bg-white shadow-xl dark:border-[#2E2E35] dark:bg-[#1C1C1F]">
         <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4 dark:border-slate-800">
           <div className="flex items-center gap-2">
             <Clock className="h-4 w-4 text-slate-500 dark:text-slate-400" aria-hidden="true" />

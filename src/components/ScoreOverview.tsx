@@ -137,7 +137,7 @@ export const ScoreOverview: React.FC<ScoreOverviewProps> = ({
       </div>
 
       {/* Main Score & Verdict Surface */}
-      <div className="rounded-xl border border-slate-200/90 bg-white p-5 dark:border-slate-800 dark:bg-[#0D1322]">
+      <div className="rounded-xl border border-slate-200/90 bg-white p-5 dark:border-[#2E2E35] dark:bg-[#202024]">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
           {/* Circular Gauge */}
           <div className="relative flex h-[108px] w-[108px] shrink-0 items-center justify-center">
@@ -243,7 +243,7 @@ export const ScoreOverview: React.FC<ScoreOverviewProps> = ({
       </div>
 
       {/* TL;DR Summary Block (hairline separated, no nested cards) */}
-      <div className="rounded-xl border border-slate-200/90 bg-white p-5 dark:border-slate-800 dark:bg-[#0D1322]">
+      <div className="rounded-xl border border-slate-200/90 bg-white p-5 dark:border-[#2E2E35] dark:bg-[#202024]">
         <div className="flex items-baseline justify-between gap-2">
           <h3 className="font-display text-sm font-bold text-slate-900 dark:text-slate-50">
             TL;DR Summary
@@ -327,7 +327,7 @@ export const ScoreOverview: React.FC<ScoreOverviewProps> = ({
 
       {/* Category Breakdown Bars */}
       {populatedCategories.length > 0 && (
-        <div className="rounded-xl border border-slate-200/90 bg-white p-5 dark:border-slate-800 dark:bg-[#0D1322]">
+        <div className="rounded-xl border border-slate-200/90 bg-white p-5 dark:border-[#2E2E35] dark:bg-[#202024]">
           <div className="mb-3 flex items-baseline justify-between gap-2">
             <h3 className="font-display text-sm font-bold text-slate-900 dark:text-slate-50">
               Category breakdown
