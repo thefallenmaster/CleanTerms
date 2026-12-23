@@ -46,7 +46,7 @@ function loadInitialTheme(): Theme {
   } catch {
     // Ignore storage errors
   }
-  return 'dark';
+  return 'light';
 }
 
 function isValidHistoryEntry(value: unknown): value is HistoryEntry {

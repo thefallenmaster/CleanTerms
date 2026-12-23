@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -23,8 +23,8 @@
     />
     <script>
       try {
-        if (localStorage.getItem('clearterms.theme.v1') === 'light') {
-          document.documentElement.classList.remove('dark');
+        if (localStorage.getItem('clearterms.theme.v1') === 'dark') {
+          document.documentElement.classList.add('dark');
         }
       } catch (e) {}
     </script>
