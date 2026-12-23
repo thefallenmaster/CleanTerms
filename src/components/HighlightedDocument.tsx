@@ -124,9 +124,15 @@ export const HighlightedDocument: React.FC<HighlightedDocumentProps> = ({
         </div>
       </div>
 
-      {/* Sleek Sticky Inspection Bar when hovering or tapping a flagged clause */}
+      {/* Relative body wrapper so hover tooltip never shifts text underneath the cursor */}
+      <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
+      {/* Sleek Overlay Inspection Bar when hovering or tapping a flagged clause */}
       {activeTooltipSentence && activeTooltipSentence.findings.length > 0 && (
-        <div className="animate-panel-enter border-b border-slate-200/80 bg-slate-50/95 px-5 py-3 dark:border-slate-800 dark:bg-slate-900/90">
+        <div
+          className={`animate-panel-enter absolute inset-x-0 top-0 z-20 border-b border-slate-200/90 bg-slate-50/95 px-5 py-3 shadow-sm backdrop-blur-sm dark:border-[#2E2E35] dark:bg-[#1C1C1F]/95 ${
+            pinnedSentence ? 'pointer-events-auto' : 'pointer-events-none'
+          }`}
+        >
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 space-y-2">
               {activeTooltipSentence.findings.slice(0, 2).map((finding) => {
@@ -176,7 +182,7 @@ export const HighlightedDocument: React.FC<HighlightedDocumentProps> = ({
       {/* Scrollable Document Body */}
       <div
         ref={containerRef}
-        className="subtle-scroll flex-1 overflow-y-auto px-5 py-6 sm:px-8 sm:py-8"
+        className="subtle-scroll flex-1 overflow-y-auto scroll-pt-28 px-5 py-6 sm:px-8 sm:py-8"
       >
         <article className="mx-auto max-w-prose space-y-5 text-[15px] leading-[1.78] text-slate-700 dark:text-slate-300">
           {report.paragraphs.map((paragraph) => {
@@ -257,6 +263,7 @@ export const HighlightedDocument: React.FC<HighlightedDocumentProps> = ({
         <div className="mx-auto mt-10 max-w-prose border-t border-slate-100 pt-4 text-xs text-slate-400 dark:border-slate-800/80 dark:text-slate-500">
           Hover or tap any highlighted clause above to see its plain-English translation.
         </div>
+      </div>
       </div>
     </div>
   );
